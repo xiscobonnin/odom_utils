@@ -5,8 +5,10 @@
 class PoseToOdomNode : public rclcpp::Node {
 public:
     PoseToOdomNode() : Node("pose_to_odom_node") {
+        rclcpp::QoS qos_profile(10);
+        qos_profile.best_effort();
         pose_sub_ = this->create_subscription<geometry_msgs::msg::PoseStamped>(
-            "/charmander/pose", 10, std::bind(&PoseToOdomNode::poseCallback, this, std::placeholders::_1));
+            "/charmander/pose", qos_profile, std::bind(&PoseToOdomNode::poseCallback, this, std::placeholders::_1));
         
         odom_pub_ = this->create_publisher<nav_msgs::msg::Odometry>("/odom_robot", 10);
     }
